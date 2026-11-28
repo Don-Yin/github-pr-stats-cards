@@ -64,6 +64,7 @@ test("clickable mode: one sprite with a view per repository and a README block w
   assert.match(block, /srcset="\.\/metrics\/pr-stats-narrow\.svg#r-a--one" width="368"><img align="top" alt="a\/one: 3 merged pull requests, 10 stars" src="\.\/metrics\/pr-stats-wide\.svg#r-a--one" width="196">/);
   assert.equal(block.match(/<br>/g).length, 1, "only the heading ends a line; the tiles wrap to the page width");
   assert.match(block, /<\/a><a href="https:\/\/github.com\/b\/two/, "no whitespace between tiles");
+  assert.match(block, /^<!-- pr-stats:start -->\n<p align="center">\n[^]*\n<\/p>\n<!-- pr-stats:end -->$/, "a paragraph, so GitHub adds its margin below");
   assert.match(section([], ".", "me"), /No merged contributions yet/);
   const text = "intro\n<!-- pr-stats:start -->\nold\n<!-- pr-stats:end -->\noutro\n";
   assert.equal(updateReadme(updateReadme(text, "<!-- pr-stats:start -->x<!-- pr-stats:end -->"), "<!-- pr-stats:start -->x<!-- pr-stats:end -->"), "intro\n<!-- pr-stats:start -->x<!-- pr-stats:end -->\noutro\n");

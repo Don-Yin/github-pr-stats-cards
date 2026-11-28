@@ -114,15 +114,16 @@ ${tiles}</g></svg>\n`;
 // The README block: one link per repository, to the user's merged pull requests there. The tiles share one line with no
 // whitespace and wrap where the page ends: four across on a desktop profile, three or two on a tablet, one on a phone.
 // align="top" (kept by GitHub) takes the images off the text baseline, and a row's tiles touch, so the only gaps are the sprite's own.
+// A <p>, unlike a <div>, gets GitHub's paragraph margin, so the block keeps the same gap from the next widget as other images.
 export const markers = ["<!-- pr-stats:start -->", "<!-- pr-stats:end -->"];
 export function section(data, dir, user) {
   const cell = (href, id, alt, wide, narrow) => `<a href="${href}"><picture><source media="(max-width: 600px)" srcset="${dir}/pr-stats-narrow.svg#${id}" width="${narrow}"><img align="top" alt="${escape(alt)}" src="${dir}/pr-stats-wide.svg#${id}" width="${wide}"></picture></a>`;
   const tiles = data.map(d => cell(`https://github.com/${d.repo}/pulls?q=${encodeURIComponent(`is:pr is:merged author:${user}`)}`, viewId(d.repo), `${d.repo}: ${d.merged} merged pull requests, ${d.stars} stars`, 196, 368)).join("");
   return `${markers[0]}
-<div align="center">
+<p align="center">
 ${cell("https://github.com/Don-Yin/github-pr-stats-cards", "heading", "Merged Contributions", 392, 368)}<br>
 ${tiles || "No merged contributions yet."}
-</div>
+</p>
 ${markers[1]}`;
 }
 
