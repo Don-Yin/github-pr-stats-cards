@@ -62,7 +62,7 @@ Then in your README:
 ```html
 <picture>
   <source media="(max-width: 600px)" srcset="pr-stats-narrow.svg">
-  <img src="pr-stats-wide.svg" alt="Merged Contributions">
+  <img src="pr-stats-wide.svg" alt="Contributions">
 </picture>
 ```
 

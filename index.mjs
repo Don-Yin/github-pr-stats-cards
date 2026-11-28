@@ -59,7 +59,7 @@ export async function contributions(user, token, request = fetch, retryDelay = 2
 
 const style = `<style>@media (prefers-color-scheme: light) { rect[fill="#0d1117"] { fill: #fff } rect[fill="#161b22"] { fill: #f6f8fa; stroke: #d0d7de } g[fill="#c9d1d9"] { fill: #1f2328 } [fill="#8b949e"] { fill: #59636e } [fill="#58a6ff"] { fill: #0969da } [fill="#3fb950"] { fill: #1a7f37 } [stroke="#3fb950"] { stroke: #1a7f37 } }</style>`;
 const font = `font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#c9d1d9"`;
-const heading = `fill="#58a6ff" font-size="16" font-weight="600">Merged Contributions</text>`;
+const heading = `fill="#58a6ff" font-size="16" font-weight="600">Contributions</text>`;
 
 // column positions and star colours shared by every tile, so tiles line up and use one colour scale
 function layout(data, narrow) {
@@ -88,7 +88,7 @@ export function render(data, narrow = false) {
   const tiles = data.map((d, i) => `<g transform="translate(${14 + (i % g.columns) * (g.tileWidth + 5)} ${43 + Math.floor(i / g.columns) * 31})">${tile(d, i, g)}</g>`).join("\n");
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="title description">
 ${style}
-<title id="title">Merged Contributions</title><desc id="description">Merged public pull requests outside personal repositories, sorted by merged count then stars. Green merge icons show pull requests; stars show repository stars, brighter gold for more stars.</desc>
+<title id="title">Contributions</title><desc id="description">Merged public pull requests outside personal repositories, sorted by merged count then stars. Green merge icons show pull requests; stars show repository stars, brighter gold for more stars.</desc>
 <rect width="${width}" height="${height}" fill="#0d1117"/>
 <g ${font}><text x="14" y="27" ${heading}
 ${tiles || '<text x="14" y="61" fill="#8b949e">No merged contributions yet.</text>'}</g></svg>\n`;
@@ -103,7 +103,7 @@ export function renderSprite(data, narrow = false, gap = 2) {
   const total = 36 + Math.max(1, data.length) * pitch;
   const views = data.map((d, i) => `<view id="${viewId(d.repo)}" viewBox="${-0.5 - gap} ${36 + i * pitch - 0.5 - gap} ${vw} ${pitch}"/>`).join("\n");
   const tiles = data.map((d, i) => `<g transform="translate(0 ${36 + i * pitch})">${tile(d, i, g)}</g>`).join("\n");
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${w / 2 - hw / 2} 0 ${hw} ${total}" role="img" aria-label="Merged Contributions">
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${w / 2 - hw / 2} 0 ${hw} ${total}" role="img" aria-label="Contributions">
 ${style}
 <view id="heading" viewBox="${w / 2 - hw / 2} 0 ${hw} 34"/>
 ${views}
@@ -121,7 +121,7 @@ export function section(data, dir, user) {
   const tiles = data.map(d => cell(`https://github.com/${d.repo}/pulls?q=${encodeURIComponent(`is:pr is:merged author:${user}`)}`, viewId(d.repo), `${d.repo}: ${d.merged} merged pull requests, ${d.stars} stars`, 196, 368)).join("");
   return `${markers[0]}
 <p align="center">
-${cell("https://github.com/Don-Yin/github-pr-stats-cards", "heading", "Merged Contributions", 392, 368)}<br>
+${cell("https://github.com/Don-Yin/github-pr-stats-cards", "heading", "Contributions", 392, 368)}<br>
 ${tiles || "No merged contributions yet."}
 </p>
 ${markers[1]}`;
