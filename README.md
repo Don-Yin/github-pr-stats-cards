@@ -90,7 +90,7 @@ and let the action fill them in:
           # then commit and push as above
 ```
 
-The action writes one image link per repository, two per row on desktop and one on phones. Every link shows its own region of the same SVG through a `#view` fragment, so the browser downloads one file per layout.
+The action writes one image link per repository, as many per row as the page fits: four on a desktop profile, two or three on a tablet and one on a phone. Every link shows its own region of the same SVG through a `#view` fragment, so the browser downloads one file per layout.
 
 | Input | Default | |
 | --- | --- | --- |

@@ -62,7 +62,8 @@ test("clickable mode: one sprite with a view per repository and a README block w
   const prs = repo => `<a href="https://github.com/${repo}/pulls?q=is%3Apr%20is%3Amerged%20author%3Ame"`;
   assert.deepEqual(block.match(/<a href="[^"]+"/g), ['<a href="https://github.com/Don-Yin/github-pr-stats-cards"', prs("a/one"), prs("b/two"), prs("c/three")]);
   assert.match(block, /srcset="\.\/metrics\/pr-stats-narrow\.svg#r-a--one" width="368"><img align="top" alt="a\/one: 3 merged pull requests, 10 stars" src="\.\/metrics\/pr-stats-wide\.svg#r-a--one" width="196">/);
-  assert.equal(block.split("\n").filter(line => line.endsWith("<br>")).length, 3, "heading line, then rows of two");
+  assert.equal(block.match(/<br>/g).length, 1, "only the heading ends a line; the tiles wrap to the page width");
+  assert.match(block, /<\/a><a href="https:\/\/github.com\/b\/two/, "no whitespace between tiles");
   assert.match(section([], ".", "me"), /No merged contributions yet/);
   const text = "intro\n<!-- pr-stats:start -->\nold\n<!-- pr-stats:end -->\noutro\n";
   assert.equal(updateReadme(updateReadme(text, "<!-- pr-stats:start -->x<!-- pr-stats:end -->"), "<!-- pr-stats:start -->x<!-- pr-stats:end -->"), "intro\n<!-- pr-stats:start -->x<!-- pr-stats:end -->\noutro\n");

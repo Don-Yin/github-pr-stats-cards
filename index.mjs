@@ -111,19 +111,17 @@ ${views}
 ${tiles}</g></svg>\n`;
 }
 
-// The README block: one link per repository, to the user's merged pull requests there, two tiles per line on wide screens and one on phones.
+// The README block: one link per repository, to the user's merged pull requests there. The tiles share one line with no
+// whitespace and wrap where the page ends: four across on a desktop profile, three or two on a tablet, one on a phone.
 // align="top" (kept by GitHub) takes the images off the text baseline, and a row's tiles touch, so the only gaps are the sprite's own.
 export const markers = ["<!-- pr-stats:start -->", "<!-- pr-stats:end -->"];
 export function section(data, dir, user) {
   const cell = (href, id, alt, wide, narrow) => `<a href="${href}"><picture><source media="(max-width: 600px)" srcset="${dir}/pr-stats-narrow.svg#${id}" width="${narrow}"><img align="top" alt="${escape(alt)}" src="${dir}/pr-stats-wide.svg#${id}" width="${wide}"></picture></a>`;
-  const rows = [];
-  for (let i = 0; i < data.length; i += 2) {
-    rows.push(data.slice(i, i + 2).map(d => cell(`https://github.com/${d.repo}/pulls?q=${encodeURIComponent(`is:pr is:merged author:${user}`)}`, viewId(d.repo), `${d.repo}: ${d.merged} merged pull requests, ${d.stars} stars`, 196, 368)).join("") + "<br>");
-  }
+  const tiles = data.map(d => cell(`https://github.com/${d.repo}/pulls?q=${encodeURIComponent(`is:pr is:merged author:${user}`)}`, viewId(d.repo), `${d.repo}: ${d.merged} merged pull requests, ${d.stars} stars`, 196, 368)).join("");
   return `${markers[0]}
 <div align="center">
 ${cell("https://github.com/Don-Yin/github-pr-stats-cards", "heading", "Merged Contributions", 392, 368)}<br>
-${rows.join("\n") || "No merged contributions yet."}
+${tiles || "No merged contributions yet."}
 </div>
 ${markers[1]}`;
 }
